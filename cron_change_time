@@ -1,11 +1,2 @@
-trigger by: workflow_run
-current system time:
-UTC: 26-12-03 15:05:33
-北京时间: 26-12-03 23:05:33
-current cron:
-UTC时间: '57 2,4,6,8,12 * * *'
-北京时间: '57 10,12,14,16,20 * * *'
-next cron:
-UTC时间: '52 2,4,6,8,12 * * *'
-北京时间: '52 10,12,14,16,20 * * *'
-next exec time: UTC(2:52) 北京时间(10:52)
+trigger by: workflow_run at 2026-12-04 14:13:52
+cron pinned in run.yml: 52 2,4,6,8,12 * * * (UTC)
