@@ -4,7 +4,16 @@ on:
   workflow_run:
     workflows: ["Prune old runs"]
     types: [completed]
+  schedule:
+    # UTC 2:57/4:57/6:57/8:57/12:57 = 北京 10:57/12:57/14:57/16:57/20:57
+    # 比 run.yml 的 :52 晚 5 分钟，原定时生效时会被去重逻辑跳过
+    # 固定时间点，写死后不再由任何工作流改写
+    - cron: '57 2,4,6,8,12 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: fallback-trigger
+  cancel-in-progress: false
 
 permissions:
   contents: read
